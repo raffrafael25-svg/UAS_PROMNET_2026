@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\KategoriStudio;
 use App\Models\Studio;
+use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
@@ -16,11 +18,22 @@ class HomeController extends Controller
         return view('user.home', compact('studioUnggulan'));
     }
 
-    public function katalogStudio()
+    public function katalogStudio(Request $request)
     {
-        // Eager loading with('kategori') untuk mencegah masalah N+1
-        $studio = Studio::with('kategori')->latest()->get();
+        $kategoriList = KategoriStudio::orderBy('nama_kategori')->get();
 
-        return view('user.studio.katalog', compact('studio'));
+        $studio = Studio::with('kategori')
+            ->when($request->q, fn ($q, $cari) =>
+                $q->where('nama_studio', 'like', "%{$cari}%")
+                  ->orWhere('fasilitas', 'like', "%{$cari}%")
+            )
+            ->when($request->kategori, fn ($q, $katId) =>
+                $q->where('kategori_studio_id', $katId)
+            )
+            ->latest()
+            ->paginate(9)
+            ->withQueryString();
+
+        return view('user.studio.katalog', compact('studio', 'kategoriList'));
     }
 }

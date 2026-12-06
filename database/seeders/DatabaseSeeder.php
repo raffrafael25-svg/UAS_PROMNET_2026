@@ -8,8 +8,8 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Urutan penting: kategori harus ada sebelum studio
         $this->call([
+            UserSeeder::class,
             KategoriStudioSeeder::class,
             StudioSeeder::class,
         ]);

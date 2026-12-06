@@ -26,4 +26,13 @@ class Studio extends Model
     {
         return $this->belongsTo(KategoriStudio::class, 'kategori_studio_id');
     }
+
+    public function getGambarUrlAttribute(): string
+    {
+        if ($this->gambar) {
+            return asset('storage/' . $this->gambar);
+        }
+
+        return 'https://placehold.co/600x360/1e1b4b/ffffff?text=' . urlencode($this->nama_studio);
+    }
 }

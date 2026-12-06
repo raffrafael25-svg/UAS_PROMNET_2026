@@ -24,8 +24,7 @@
         @forelse ($studioUnggulan as $item)
             <div class="col-md-4">
                 <div class="card h-100 shadow-sm border-0">
-                    <img src="https://placehold.co/600x360/1e1b4b/ffffff?text={{ urlencode($item->nama_studio) }}"
-                         class="card-img-top" alt="{{ $item->nama_studio }}">
+                    <img src="{{ $item->gambar_url }}" class="card-img-top" alt="{{ $item->nama_studio }}">
                     <div class="card-body">
                         <span class="badge bg-secondary mb-2">{{ $item->kategori->nama_kategori }}</span>
                         <h5 class="fw-bold">{{ $item->nama_studio }}</h5>
