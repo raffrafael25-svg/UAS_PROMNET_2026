@@ -22,6 +22,24 @@
                 <i class="bi bi-tags me-2"></i> Kategori Studio
             </a>
         </li>
+        <li class="nav-item">
+            <a href="{{ route('admin.promo.index') }}"
+               class="nav-link text-white {{ request()->routeIs('admin.promo.*') ? 'active bg-primary' : '' }}">
+                <i class="bi bi-ticket-perforated me-2"></i> Kode Promo
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="{{ route('admin.reservasi.index') }}"
+               class="nav-link text-white {{ request()->routeIs('admin.reservasi.*') ? 'active bg-primary' : '' }}">
+                <i class="bi bi-receipt me-2"></i> Transaksi Reservasi
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="{{ route('admin.pengguna.index') }}"
+               class="nav-link text-white {{ request()->routeIs('admin.pengguna.*') ? 'active bg-primary' : '' }}">
+                <i class="bi bi-people me-2"></i> Data Pengguna
+            </a>
+        </li>
     </ul>
 
     <div class="pt-3 border-top border-secondary small">

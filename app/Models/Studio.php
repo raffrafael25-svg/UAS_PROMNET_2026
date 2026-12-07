@@ -35,4 +35,9 @@ class Studio extends Model
 
         return 'https://placehold.co/600x360/1e1b4b/ffffff?text=' . urlencode($this->nama_studio);
     }
+
+        public function detailReservasi()
+    {
+        return $this->hasMany(DetailReservasi::class, 'studio_id');
+    }
 }

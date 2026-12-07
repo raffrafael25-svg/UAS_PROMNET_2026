@@ -26,9 +26,24 @@
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('user.katalog-studio') ? 'active' : '' }}" href="{{ route('user.katalog-studio') }}">Katalog Studio</a>
                 </li>
+                @auth
+                    @if (!Auth::user()->isAdmin())
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('user.reservasi') ? 'active' : '' }}" href="{{ route('user.reservasi') }}">Reservasi Saya</a>
+                        </li>
+                    @endif
+                @endauth
             </ul>
 
             <div class="d-flex align-items-center gap-2">
+                @php $jumlahItem = count(session('keranjang', [])); @endphp
+                <a href="{{ route('keranjang.index') }}" class="btn btn-outline-warning btn-sm">
+                    <i class="bi bi-cart3"></i> Keranjang
+                    @if ($jumlahItem > 0)
+                        <span class="badge bg-danger rounded-pill">{{ $jumlahItem }}</span>
+                    @endif
+                </a>
+
                 @guest
                     <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm">Sign In</a>
                     <a href="{{ route('register') }}" class="btn btn-warning btn-sm fw-semibold">Sign Up</a>
@@ -49,6 +64,21 @@
 </nav>
 
 <main class="flex-grow-1">
+    <div class="container mt-3">
+        @if (session('success'))
+            <div class="alert alert-success alert-dismissible fade show">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        @endif
+        @if (session('error'))
+            <div class="alert alert-danger alert-dismissible fade show">
+                {{ session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        @endif
+    </div>
+
     @yield('content')
 </main>
 
